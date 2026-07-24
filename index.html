@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Celebrate - Event Decor</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #fffaf9;
+        color: #333;
+      }
+
+      /* Navbar */
+
+      header {
+        width: 100%;
+        background: white;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      nav {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+
+      .logo {
+        font-size: 30px;
+        font-weight: 700;
+        color: #ff4d6d;
+      }
+
+      .logo span {
+        color: #ff9e00;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #ff4d6d;
+      }
+
+      /* Hero */
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+          url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80")
+            center/cover;
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+      }
+
+      .hero-content {
+        max-width: 700px;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 20px;
+        margin-bottom: 35px;
+        line-height: 1.8;
+      }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        padding: 15px 38px;
+        background: #ff4d6d;
+        color: white;
+        border-radius: 50px;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #ff2d55;
+      }
+
+      /* Section */
+
+      section {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 90px 0;
+      }
+
+      .title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .title h2 {
+        font-size: 40px;
+        color: #ff4d6d;
+      }
+
+      .title p {
+        color: #777;
+        margin-top: 10px;
+      }
+
+      /* Services */
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card h3 {
+        margin: 20px 0;
+        color: #ff4d6d;
+      }
+
+      .icon {
+        font-size: 55px;
+      }
+
+      /* Gallery */
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 15px;
+        transition: 0.4s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+      }
+
+      /* About */
+
+      .about {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about img {
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .about h2 {
+        color: #ff4d6d;
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      .about p {
+        line-height: 1.8;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      /* Contact */
+
+      .contact {
+        background: #fff2f5;
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+      }
+
+      .contact h2 {
+        color: #ff4d6d;
+        margin-bottom: 15px;
+      }
+
+      .contact p {
+        color: #555;
+        margin-bottom: 30px;
+      }
+
+      form {
+        max-width: 650px;
+        margin: auto;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 15px;
+        margin: 12px 0;
+        border: none;
+        border-radius: 10px;
+        background: white;
+        outline: none;
+        font-size: 16px;
+      }
+
+      textarea {
+        resize: none;
+        height: 140px;
+      }
+
+      button {
+        border: none;
+        padding: 15px 40px;
+        background: #ff4d6d;
+        color: white;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #ff2d55;
+      }
+
+      /* Footer */
+
+      footer {
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        margin-top: 80px;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 40px;
+        }
+
+        .hero p {
+          font-size: 17px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">Celebrate<span>.</span></div>
+
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Create Magical Celebrations</h1>
+
+        <p>
+          From birthdays and weddings to baby showers and corporate events, we
+          design unforgettable decorations that transform every moment into a
+          beautiful memory.
+        </p>
+
+        <a href="#contact" class="btn">Book Now</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="title">
+        <h2>Our Services</h2>
+        <p>Everything you need for your dream celebration.</p>
+      </div>
+
+      <div class="services">
+        <div class="card">
+          <div class="icon">🎈</div>
+          <h3>Birthday Decor</h3>
+          <p>
+            Creative balloon decorations, themed setups, and customized birthday
+            experiences.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💍</div>
+          <h3>Wedding Decor</h3>
+          <p>
+            Elegant floral arrangements, luxury stages, and stunning wedding
+            decorations.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎉</div>
+          <h3>Party Planning</h3>
+          <p>
+            Complete planning and styling for anniversaries, baby showers, and
+            celebrations.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>Corporate Events</h3>
+          <p>
+            Professional event decoration with premium styling and branding.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="title">
+        <h2>Our Gallery</h2>
+        <p>Some of our beautiful decorations.</p>
+      </div>
+
+      <div class="gallery">
+        <img
+          src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80"
+        />
+
+        <img
+          src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+        />
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <img
+          src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80"
+        />
+
+        <div>
+          <h2>About Us</h2>
+
+          <p>
+            Celebrate is a modern event decoration company specializing in
+            stylish, creative, and memorable celebrations. Our experienced team
+            creates custom themes and elegant decor that perfectly match your
+            vision.
+          </p>
+
+          <p>
+            Whether it's a grand wedding or a cozy birthday party, we make every
+            celebration unique with premium decorations and personalized
+            service.
+          </p>
+
+          <a href="#contact" class="btn">Let's Celebrate</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>Let's Plan Your Event</h2>
+
+        <p>Contact us today to make your special occasion unforgettable.</p>
+
+        <form>
+          <input type="text" placeholder="Your Name" />
+
+          <input type="email" placeholder="Email Address" />
+
+          <input type="tel" placeholder="Phone Number" />
+
+          <textarea placeholder="Tell us about your event"></textarea>
+
+          <button>Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Celebrate Decor Studio | Designed with ❤️</p>
+    </footer>
+  </body>
+</html>
